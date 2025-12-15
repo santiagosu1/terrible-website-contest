@@ -1,0 +1,100 @@
+body {
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+    background: linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet);
+    min-height: 820px;
+    min-width: 100%;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+main img {
+    margin-bottom: 30px;
+}
+h1 {
+  font-size: 3rem; /* ajusta según tu diseño */
+  font-weight: bold;
+  background: linear-gradient(180deg, red, orange, yellow, green, cyan, blue, violet);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 30px;
+    color: red;
+}
+aside img {
+    max-width: 40px;
+    max-height: 40px;
+}
+.info-container {
+    display: flex;
+    gap: 20px;
+}
+.btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.click-here-style {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    border: 13px solid gray;
+    background-color: green;
+    font-size: 30px;
+}
+.click-here-1 {
+    position: relative;
+    right: 40%;
+    border: 13px solid gray;
+    background-color: red;
+    font-size: 30px;
+    text-align: center;    
+}
+#movingBtn {
+    position: fixed;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    background-color: blue;
+    transition:
+        top 0.35s ease,
+        left 0.35s ease,
+        transform 0.35s ease;
+    transform-origin: center;
+}
+.floating-text {
+    position: fixed;
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    pointer-events: none;
+    animation: floatFade 2s ease forwards;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+}
+.floating-text:last-child {
+    animation-duration: 4s;
+}
+@keyframes floatFade {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+}
