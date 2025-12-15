@@ -1,7 +1,7 @@
 body {
     display: grid;
     grid-template-columns: 5fr 1fr;
-    background: linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet);
+    background: linear-gradient(90deg,yellow,orange,yellow,violet,red,gray,green);
     min-height: 820px;
     min-width: 100%;
 }
@@ -14,6 +14,10 @@ main {
 }
 main img {
     margin-bottom: 30px;
+}
+.main-content{
+    position: absolute;
+    left: 20%;
 }
 h1 {
   font-size: 3rem; /* ajusta según tu diseño */
@@ -38,10 +42,16 @@ aside img {
     display: flex;
     gap: 20px;
 }
+.gifs-style img {
+    width: 200px;
+    height: 200px;
+}
 .btn-container {
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
+    bottom: 10%;
 }
 .click-here-style {
     display: flex;
@@ -52,15 +62,61 @@ aside img {
     background-color: green;
     font-size: 30px;
 }
-.click-here-1 {
+.click-here-1, .click-here-2, .click-here-3 {
     position: relative;
-    right: 40%;
-    border: 13px solid gray;
-    background-color: red;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 10%;
     font-size: 30px;
-    text-align: center;    
+    text-align: center;
+    border: 13px solid gray;
+
+    animation: rainbow-bg 3s linear infinite;
+}
+.click-here-1 {
+    bottom: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.click-here-2 {
+    top: 40%;
+    right: 40%;
+    animation-delay: 1s;
+}
+
+.click-here-3 {
+    top: 20%;
+    left: 30%;
+    animation-delay: 2s;
+}
+.click-here-3 {
+    top: 20%;
+    left: 30%;
+    animation-delay: 2s;
+}
+.click-here-4 {
+    top: 20%;
+    left: 30%;
+    animation-delay: 2s;
+}
+.click-here-1 { animation-delay: 0s; }
+.click-here-2 { animation-delay: 0s; }
+.click-here-3 { animation-delay: 0s; }
+
+@keyframes rainbow-bg {
+    0% { background-color: red; }
+    14% { background-color: orange; }
+    28% { background-color: yellow; }
+    42% { background-color: green; }
+    57% { background-color: cyan; }
+    71% { background-color: blue; }
+    85% { background-color: violet; }
+    100% { background-color: red; }
 }
 #movingBtn {
+    
     position: fixed;
     padding: 12px 20px;
     font-size: 16px;

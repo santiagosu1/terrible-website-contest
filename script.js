@@ -18,9 +18,15 @@ const messages = [
 ];
 
 let messageIndex = 0;
+let clickCount = 0;
+const homerGif = './assets/homer-gif.gif';
+const danceGif = './assets/dance-gif.gif';
+const harryGif = './assets/harry-gif.gif';
+const audioSrc = './assets/Homero diciendo hola 😀.mp3';
 
 btn.addEventListener("click", (e) => {
   e.stopPropagation();
+  clickCount++;
 
   if (initialLeft === null && initialTop === null) {
     const rect = btn.getBoundingClientRect();
@@ -29,16 +35,33 @@ btn.addEventListener("click", (e) => {
   }
 
   const isLastMessage = messageIndex === messages.length - 1;
-
   const text = document.createElement("span");
   text.textContent = messages[messageIndex];
   text.className = "floating-text";
   const duration = isLastMessage ? 4000 : 2000;
   text.style.left = `${Math.random() * (window.innerWidth - 200)}px`;
   text.style.top = `${Math.random() * (window.innerHeight - 50)}px`;
-
   document.body.appendChild(text);
   setTimeout(() => text.remove(), duration);
+
+  if (clickCount % 3 === 0) {
+    createGif(danceGif, false);
+  } else {
+
+    const existingGifs = Array.from(document.querySelectorAll(".multiplying-gif"));
+    
+    if (existingGifs.length === 0) {
+      createGif(homerGif, true);
+    } else {
+      existingGifs.forEach(original => {
+        createGif(homerGif, true);
+      });
+    }
+  }
+  const totalGifs = document.querySelectorAll(".multiplying-gif, img[src*='dance-gif']").length;
+  if (totalGifs > 10) {
+    createGif(harryGif, false, true); 
+  }
 
   if (isLastMessage) {
     btn.style.left = `${initialLeft}px`;
@@ -50,7 +73,6 @@ btn.addEventListener("click", (e) => {
 
   const btnWidth = btn.offsetWidth;
   const btnHeight = btn.offsetHeight;
-
   btn.style.left = `${Math.random() * (window.innerWidth - btnWidth)}px`;
   btn.style.top = `${Math.random() * (window.innerHeight - btnHeight)}px`;
   scale *= scaleStep;
@@ -59,22 +81,19 @@ btn.addEventListener("click", (e) => {
   messageIndex++;
 });
 
-window.addEventListener('DOMContentLoaded', () => {
-  const divs = document.querySelectorAll('.click-here-1, .click-here-2, .click-here-3');
+function createGif(src, isMultiplying, isLarge = false) {
+  const gif = document.createElement("img");
+  gif.src = src;
+  if (isMultiplying) gif.className = "multiplying-gif";
+  gif.style.position = "absolute";
+  gif.style.width = isLarge ? "200px" : "100px";
+  gif.style.height = isLarge ? "200px" : "100px";
+  gif.style.left = `${Math.random() * (window.innerWidth - (isLarge ? 200 : 100))}px`;
+  gif.style.top = `${Math.random() * (window.innerHeight - (isLarge ? 200 : 100))}px`;
+  document.body.appendChild(gif);
 
-  if (divs.length === 0) return;
+  setTimeout(() => gif.remove(), 4000);
 
-  function getRandomColor() {
-    const letters = '0123456789ABCDEF';
-    let color = '#';
-    for (let i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
-    }
-    return color;
-  }
-  setInterval(() => {
-    divs.forEach(div => {
-      div.style.backgroundColor = getRandomColor();
-    });
-  }, 500);
-});
+  const audio = new Audio(audioSrc);
+  audio.play();
+}
