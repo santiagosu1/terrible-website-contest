@@ -23,7 +23,6 @@ h1 {
   font-size: 3rem; /* ajusta según tu diseño */
   font-weight: bold;
   background: linear-gradient(180deg, red, orange, yellow, green, cyan, blue, violet);
-  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
